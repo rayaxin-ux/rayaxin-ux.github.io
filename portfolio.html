@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rameeza Yasmeen | ML Engineer & Data Scientist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #0f766e;
+            --accent: #06d6a0;
+            --light-bg: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6, 214, 160, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(15, 118, 110, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(15, 118, 110, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(15, 118, 110, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat {
+            animation: slideUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .stat:nth-child(2) { animation-delay: 0.1s; }
+        .stat:nth-child(3) { animation-delay: 0.2s; }
+        .stat:nth-child(4) { animation-delay: 0.3s; }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 2rem;
+            background: white;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .projects-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transition: left 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(15, 118, 110, 0.1);
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: rgba(6, 214, 160, 0.1);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .highlight::before {
+            content: '▸ ';
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0f172a 0%, #0f3a34 100%);
+            color: white;
+        }
+
+        .skills .section-title {
+            color: white;
+        }
+
+        .skills-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(6, 214, 160, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            font-family: 'Syne', sans-serif;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .skill-item::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .about .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .achievement {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(6, 214, 160, 0.05);
+            border-left: 3px solid var(--accent);
+            border-radius: 6px;
+        }
+
+        .achievement-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .achievement-text {
+            color: var(--text-muted);
+        }
+
+        .achievement-text strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0f172a 0%, #0f3a34 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .contact .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 1rem 1.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">RY</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    Building <span class="highlight">intelligent systems</span><br>
+                    that detect fraud & drive insights
+                </h1>
+                <p>
+                    ML Engineer & Data Scientist. Top-4 global finisher in AWS ML competition. 
+                    Specialized in building production ML systems with 92% fraud detection accuracy 
+                    and real-world impact.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="https://github.com/rayaxin-ux" target="_blank" class="btn btn-secondary">GitHub</a>
+                    <a href="https://www.linkedin.com/in/rameeza-yasmeen-170b4b278/" target="_blank" class="btn btn-secondary">LinkedIn</a>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">92%</div>
+                        <div class="stat-label">Fraud Detection Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">40%</div>
+                        <div class="stat-label">Fraud Reduction</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">23%</div>
+                        <div class="stat-label">ROI Improvement</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">Top 4</div>
+                        <div class="stat-label">AWS ML Competition</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon">🔍</div>
+                    <h3>AI-Powered Fraud Detection</h3>
+                    <div class="project-meta">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">LSTM</span>
+                        <span class="tech-tag">BERT</span>
+                    </div>
+                    <p>Advanced ML system for detecting fraudulent DeFi transactions with ensemble methods and deep learning.</p>
+                    <div class="project-highlights">
+                        <span class="highlight">92% accuracy | 87% precision</span>
+                        <span class="highlight">50+ features engineered</span>
+                        <span class="highlight">23% ROI improvement</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">👤</div>
+                    <h3>Face Recognition Booking System</h3>
+                    <div class="project-meta">
+                        <span class="tech-tag">DeepFace</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                    <p>Facial recognition system for fuel service bookings with fraud prevention capabilities.</p>
+                    <div class="project-highlights">
+                        <span class="highlight">98% recognition accuracy</span>
+                        <span class="highlight">40% fraudulent booking reduction</span>
+                        <span class="highlight">5000+ monthly transactions</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🛡️</div>
+                    <h3>Threat Intelligence Platform</h3>
+                    <div class="project-meta">
+                        <span class="tech-tag">ETL</span>
+                        <span class="tech-tag">Scrapy</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                    <p>Automated threat detection system extracting and analyzing cybersecurity data patterns.</p>
+                    <div class="project-highlights">
+                        <span class="highlight">10,000+ data points daily</span>
+                        <span class="highlight">200+ scam patterns detected</span>
+                        <span class="highlight">94% precision</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🌡️</div>
+                    <h3>IoT Health Monitoring System</h3>
+                    <div class="project-meta">
+                        <span class="tech-tag">ESP32</span>
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                    <p>Real-time health monitoring system with sensor data pipelines and anomaly detection.</p>
+                    <div class="project-highlights">
+                        <span class="highlight">50,000+ daily data points</span>
+                        <span class="highlight">99.5% uptime</span>
+                        <span class="highlight">Voice STT/TTS interface</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🌿</div>
+                    <h3>Plant Disease Identification</h3>
+                    <div class="project-meta">
+                        <span class="tech-tag">Deep Learning</span>
+                        <span class="tech-tag">Research</span>
+                    </div>
+                    <p>Deep learning research for automated plant disease identification published in IEEE.</p>
+                    <div class="project-highlights">
+                        <span class="highlight">Published in IEEE journal</span>
+                        <span class="highlight">Computer vision approach</span>
+                        <span class="highlight">Agricultural ML application</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">📊</div>
+                    <h3>Data Pipeline & ETL</h3>
+                    <div class="project-meta">
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">ETL</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                    <p>Robust data pipelines for real-time processing and feature extraction at scale.</p>
+                    <div class="project-highlights">
+                        <span class="highlight">Real-time processing</span>
+                        <span class="highlight">Data quality optimization</span>
+                        <span class="highlight">Production-grade systems</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Machine Learning</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Scikit-learn & Ensemble Methods</div>
+                        <div class="skill-item">LSTM & RNN architectures</div>
+                        <div class="skill-item">BERT & Transformer models</div>
+                        <div class="skill-item">Feature Engineering</div>
+                        <div class="skill-item">Hyperparameter Tuning</div>
+                        <div class="skill-item">Model Evaluation & Validation</div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Data Engineering</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Pandas & NumPy</div>
+                        <div class="skill-item">ETL Pipelines</div>
+                        <div class="skill-item">Real-time Data Processing</div>
+                        <div class="skill-item">MongoDB & SQL</div>
+                        <div class="skill-item">Data Cleaning & Validation</div>
+                        <div class="skill-item">Visualization (Matplotlib)</div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Tools & Platforms</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Python (Advanced)</div>
+                        <div class="skill-item">AWS & Cloud ML</div>
+                        <div class="skill-item">Git & Version Control</div>
+                        <div class="skill-item">Jupyter & Notebooks</div>
+                        <div class="skill-item">Flask & Web Frameworks</div>
+                        <div class="skill-item">Java & C++</div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Tamil (Native)</div>
+                        <div class="skill-item">English (Professional)</div>
+                        <div class="skill-item">Hindi (Conversational)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>ML Engineer & Data Scientist</h3>
+                    <p>
+                        I'm a passionate ML engineer with a strong foundation in probability, statistics, 
+                        and linear algebra. Currently a student at Jerusalem College of Engineering with a 
+                        focus on Cyber Security, I've demonstrated expertise in building production ML systems 
+                        that deliver real-world impact.
+                    </p>
+                    <p>
+                        My passion lies in transforming complex datasets into actionable intelligence. 
+                        Whether it's detecting fraud patterns, optimizing model performance, or deploying 
+                        scalable systems, I approach every challenge with scientific rigor and creativity.
+                    </p>
+                    <p>
+                        Currently working as a Research Intern at NIOT, designing IoT solutions for 
+                        real-time health monitoring and data processing.
+                    </p>
+                </div>
+                <div class="achievement-list">
+                    <div class="achievement">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-text">
+                            <strong>AWS ML Ascend Challenge</strong>
+                            Top-4 global finisher among 7,426 participants
+                        </div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">📚</div>
+                        <div class="achievement-text">
+                            <strong>Published Research</strong>
+                            Deep Learning for Plant Disease Identification (IEEE Journal, Dec 2024)
+                        </div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-text">
+                            <strong>Hackathon Winner</strong>
+                            Best Business Pitch, Nexathon'25 National Hackathon
+                        </div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">📊</div>
+                        <div class="achievement-text">
+                            <strong>Academic Excellence</strong>
+                            8.71 CGPA | B.E. Computer Science & Engineering (Cyber Security)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p>
+                I'm always excited to discuss ML projects, data challenges, or opportunities to collaborate. 
+                Reach out through your preferred channel!
+            </p>
+            <div class="contact-links">
+                <a href="https://github.com/rayaxin-ux" target="_blank" class="contact-btn">
+                    <span>💻</span> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/rameeza-yasmeen-170b4b278/" target="_blank" class="contact-btn">
+                    <span>💼</span> LinkedIn
+                </a>
+                <a href="mailto:rameezayasmeenlixinyu@gmail.com" class="contact-btn">
+                    <span>✉️</span> Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Rameeza Yasmeen. All rights reserved. Crafted with passion for ML & Data Science.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe project cards and skill categories
+        document.querySelectorAll('.project-card, .skill-category, .achievement').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        const stats = document.querySelectorAll('.stat-number');
+        stats.forEach(stat => {
+            const text = stat.textContent.replace(/[^0-9]/g, '');
+            const suffix = stat.textContent.replace(/[0-9]/g, '');
+            const target = parseInt(text);
+            let current = 0;
+            
+            const animate = () => {
+                const increment = target / 50;
+                if (current < target) {
+                    current += increment;
+                    stat.textContent = Math.round(current) + suffix;
+                    requestAnimationFrame(animate);
+                } else {
+                    stat.textContent = text + suffix;
+                }
+            };
+
+            // Start animation when element comes into view
+            const statObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    animate();
+                    statObserver.unobserve(stat);
+                }
+            });
+            statObserver.observe(stat);
+        });
+    </script>
+</body>
+</html>
